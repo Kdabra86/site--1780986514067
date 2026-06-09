@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apex Stratégie — Conseil et Transformation Digitale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;color:#1e293b;line-height:1.7;background:#fff}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+img{max-width:100%;display:block}
+.container{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid #e2e8f0}
+nav .container{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-size:1.35rem;font-weight:800;color:#0f172a;letter-spacing:-.5px}
+.logo span{color:#0891b2}
+.nav-links{display:flex;gap:32px}
+.nav-links a{font-size:.9rem;font-weight:500;color:#475569;transition:color .2s}
+.nav-links a:hover{color:#0891b2}
+.menu-btn{display:none;background:none;border:none;font-size:1.5rem;cursor:pointer;color:#1e293b}
+.hero{padding:140px 0 100px;background:linear-gradient(135deg,#f0fdfa 0%,#e0f2fe 50%,#f0f9ff 100%)}
+.hero h1{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;line-height:1.15;color:#0f172a;max-width:700px;letter-spacing:-.5px}
+.hero p{margin-top:20px;font-size:1.1rem;color:#475569;max-width:560px}
+.btn{display:inline-block;margin-top:32px;padding:14px 32px;background:#0891b2;color:#fff;font-weight:600;font-size:.95rem;border-radius:8px;transition:background .2s}
+.btn:hover{background:#0e7490}
+.btn-outline{background:transparent;border:2px solid #0891b2;color:#0891b2;margin-left:12px}
+.btn-outline:hover{background:#0891b2;color:#fff}
+section{padding:90px 0}
+.section-label{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:#0891b2;margin-bottom:8px}
+.section-title{font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:800;color:#0f172a;letter-spacing:-.3px;max-width:500px}
+.section-desc{margin-top:12px;color:#64748b;max-width:520px;font-size:1rem}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;margin-top:48px}
+.card{padding:32px;border:1px solid #e2e8f0;border-radius:12px;transition:border-color .2s,box-shadow .2s}
+.card:hover{border-color:#0891b2;box-shadow:0 8px 30px rgba(8,145,178,.08)}
+.card-icon{width:48px;height:48px;background:#ecfeff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:18px;color:#0891b2}
+.card h3{font-size:1.15rem;font-weight:700;color:#0f172a;margin-bottom:8px}
+.card p{color:#64748b;font-size:.92rem}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:48px}
+.about-grid img{border-radius:12px;width:100%;height:380px;object-fit:cover}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
+.stat-num{font-size:2rem;font-weight:800;color:#0891b2}
+.stat-label{font-size:.82rem;color:#64748b;margin-top:2px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:48px}
+form label{display:block;font-size:.85rem;font-weight:600;color:#334155;margin-bottom:6px}
+form input,form textarea{width:100%;padding:12px 14px;border:1px solid #cbd5e1;border-radius:8px;font-family:inherit;font-size:.92rem;transition:border-color .2s;margin-bottom:18px}
+form input:focus,form textarea:focus{outline:none;border-color:#0891b2}
+form textarea{resize:vertical;min-height:120px}
+.info-item{display:flex;gap:14px;margin-bottom:24px}
+.info-icon{width:42px;height:42px;min-width:42px;background:#ecfeff;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#0891b2;font-size:1.1rem}
+.info-item h4{font-size:.92rem;font-weight:600;color:#0f172a}
+.info-item p{font-size:.88rem;color:#64748b}
+footer{background:#0f172a;color:#94a3b8;padding:60px 0 30px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+.footer-grid h4{color:#fff;font-size:.9rem;font-weight:700;margin-bottom:16px}
+.footer-grid p{font-size:.85rem;line-height:1.7}
+.footer-grid a{display:block;font-size:.85rem;color:#94a3b8;margin-bottom:8px;transition:color .2s}
+.footer-grid a:hover{color:#22d3ee}
+.footer-bottom{border-top:1px solid #1e293b;margin-top:40px;padding-top:24px;text-align:center;font-size:.8rem}
+@media(max-width:768px){
+.nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;padding:20px 24px;gap:16px;border-bottom:1px solid #e2e8f0}
+.nav-links.open{display:flex}
+.menu-btn{display:block}
+.about-grid,.contact-grid,.footer-grid{grid-template-columns:1fr}
+.hero{padding:120px 0 70px}
+.about-grid img{height:260px}
+.stats{grid-template-columns:repeat(3,1fr);gap:12px}
+.stat-num{font-size:1.5rem}
+.btn-outline{margin-left:0;margin-top:12px}
+}
+</style>
+<style id="safety">*{opacity:1!important;transform:none!important;visibility:visible!important;animation-delay:0s!important;transition:none!important;}</style></head>
+<body>
+<nav>
+<div class="container">
+<a href="#" class="logo">Apex<span>.</span></a>
+<ul class="nav-links" id="navLinks">
+<li><a href="#accueil" onclick="closeMenu()">Accueil</a></li>
+<li><a href="#services" onclick="closeMenu()">Services</a></li>
+<li><a href="#apropos" onclick="closeMenu()">À propos</a></li>
+<li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+</ul>
+<button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+</div>
+</nav>
+
+<section class="hero" id="accueil">
+<div class="container">
+<h1>Accélérez votre transformation digitale avec une stratégie sur mesure</h1>
+<p>Nous accompagnons les entreprises ambitieuses dans leur croissance grâce à des solutions de conseil, de technologie et de marketing digital mesurables et durables.</p>
+<a href="#contact" class="btn">Demander un audit gratuit</a>
+<a href="#services" class="btn btn-outline">Découvrir nos services</a>
+</div>
+</section>
+
+<section id="services">
+<div class="container">
+<p class="section-label">Nos expertises</p>
+<h2 class="section-title">Des solutions concrètes pour chaque défi</h2>
+<p class="section-desc">Chaque entreprise est unique. Nous construisons des stratégies adaptées à votre secteur, votre taille et vos objectifs de croissance.</p>
+<div class="grid-3">
+<div class="card">
+<div class="card-icon">📊</div>
+<h3>Stratégie et Conseil</h3>
+<p>Audit complet de votre positionnement, analyse concurrentielle, définition de votre feuille de route digitale et accompagnement à la prise de décision stratégique pour maximiser votre ROI.</p>
+</div>
+<div class="card">
+<div class="card-icon">⚙️</div>
+<h3>Développement Technique</h3>
+<p>Conception et développement de sites web performants, applications sur mesure, intégrations API et migrations de systèmes pour moderniser votre infrastructure technologique.</p>
+</div>
+<div class="card">
+<div class="card-icon">🚀</div>
+<h3>Marketing Digital</h3>
+<p>Stratégies SEO avancées, campagnes publicitaires ciblées (SEA, Social Ads), content marketing et automatisation pour générer des leads qualifiés de manière prévisible.</p>
+</div>
+<div class="card">
+<div class="card-icon">📈</div>
+<h3>Analyse de Données</h3>
+<p>Mise en place de tableaux de bord, suivi KPI en temps réel, reporting automatisé et recommandations data-driven pour piloter votre activité avec précision.</p>
+</div>
+<div class="card">
+<div class="card-icon">🛡️</div>
+<h3>Cybersécurité</h3>
+<p>Audit de vulnérabilités, mise en conformité RGPD, protection des données sensibles et formation de vos équipes aux bonnes pratiques de sécurité informatique.</p>
+</div>
+<div class="card">
+<div class="card-icon">🎓</div>
+<h3>Formation et Accompagnement</h3>
+<p>Programmes de montée en compétences pour vos équipes, ateliers pratiques, coaching individuel et transfert de connaissances pour garantir votre autonomie à long terme.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="apropos" style="background:#f8fafc">
+<div class="container">
+<p class="section-label">Qui sommes-nous</p>
+<h2 class="section-title">Une équipe passionnée par la performance</h2>
+<p class="section-desc">Fondée en 2018 à Lyon, Apex Stratégie réunit des experts en stratégie d'entreprise, développement web et marketing digital.</p>
+<div class="about-grid">
+<img src="https://picsum.photos/seed/apex-team-office/600/400.jpg" alt="Équipe Apex Stratégie au travail">
+<div>
+<p>Notre conviction est simple : la transformation digitale ne doit pas être un vain mot. Elle doit se traduire par des résultats concrets — chiffre d'affaires, productivité, satisfaction client.</p>
+<p style="margin-top:14px">Nous travaillons main dans la main avec les dirigeants de PME et ETI pour identifier les leviers de croissance les plus prometteurs, puis les activer méthodiquement. Pas de jargon inutile, pas de rapports qui finissent dans un tiroir : des actions, des mesures, des résultats.</p>
+<p style="margin-top:14px">Notre approche repose sur trois piliers : l'écoute approfondie de vos enjeux, la rigueur analytique dans nos recommandations, et l'exigence dans l'exécution de chaque projet.</p>
+<div class="stats">
+<div>
+<div class="stat-num">150+</div>
+<div class="stat-label">Projets livrés</div>
+</div>
+<div>
+<div class="stat-num">98%</div>
+<div class="stat-label">Taux de satisfaction</div>
+</div>
+<div>
+<div class="stat-num">12</div>
+<div class="stat-label">Experts dédiés</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+<p class="section-label">Parlons de votre projet</p>
+<h2 class="section-title">Prenez rendez-vous avec un expert</h2>
+<p class="section-desc">Décrivez-nous votre besoin et nous vous recontactons sous 24 heures pour un premier échange gratuit et sans engagement.</p>
+<div class="contact-grid">
+<form id="contactForm" onsubmit="handleSubmit(event)">
+<label for="nom">Nom complet</label>
+<input type="text" id="nom" placeholder="Jean Dupont" required>
+<label for="email">Adresse e-mail</label>
+<input type="email" id="email" placeholder="jean@entreprise.fr" required>
+<label for="sujet">Sujet</label>
+<input type="text" id="sujet" placeholder="Audit digital, développement web...">
+<label for="message">Votre message</label>
+<textarea id="message" placeholder="Décrivez brièvement votre projet et vos objectifs..." required></textarea>
+<button type="submit" class="btn">Envoyer le message</button>
+</form>
+<div>
+<div class="info-item">
+<div class="info-icon">📍</div>
+<div>
+<h4>Adresse</h4>
+<p>28 Rue de la République<br>69002 Lyon, France</p>
+</div>
+</div>
+<div class="info-item">
+<div class="info-icon">📞</div>
+<div>
+<h4>Téléphone</h4>
+<p>+33 4 72 10 25 30</p>
+</div>
+</div>
+<div class="info-item">
+<div class="info-icon">✉️</div>
+<div>
+<h4>E-mail</h4>
+<p>contact@apex-strategie.fr</p>
+</div>
+</div>
+<div class="info-item">
+<div class="info-icon">🕐</div>
+<div>
+<h4>Horaires</h4>
+<p>Lundi – Vendredi : 9h00 – 18h30</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div>
+<h4>Apex Stratégie</h4>
+<p>Cabinet de conseil en transformation digitale basé à Lyon. Nous aidons les entreprises à croître grâce à la stratégie, la technologie et le marketing digital depuis 2018.</p>
+</div>
+<div>
+<h4>Navigation</h4>
+<a href="#accueil">Accueil</a>
+<a href="#services">Services</a>
+<a href="#apropos">À propos</a>
+<a href="#contact">Contact</a>
+</div>
+<div>
+<h4>Services</h4>
+<a href="#services">Stratégie et Conseil</a>
+<a href="#services">Développement Technique</a>
+<a href="#services">Marketing Digital</a>
+<a href="#services">Analyse de Données</a>
+</div>
+<div>
+<h4>Contact</h4>
+<p>28 Rue de la République<br>69002 Lyon, France<br>+33 4 72 10 25 30<br>contact@apex-strategie.fr</p>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2025 Apex Stratégie. Tous droits réservés. SIRET : 842 731 564 00012</p>
+</div>
+</div>
+</footer>
+
+<script>
+document.getElementById('menuBtn').addEventListener('click', function() {
+document.getElementById('navLinks').classList.toggle('open');
+this.textContent = document.getElementById('navLinks').classList.contains('open') ? '✕' : '☰';
+});
+function closeMenu() {
+document.getElementById('navLinks').classList.remove('open');
+document.getElementById('menuBtn').textContent = '☰';
+}
+document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+anchor.addEventListener('click', function(e) {
+e.preventDefault();
+var target = document.querySelector(this.getAttribute('href'));
+if (target) {
+var offset = 80;
+var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+window.scrollTo({ top: top, behavior: 'smooth' });
+}
+});
+});
+function handleSubmit(e) {
+e.preventDefault();
+var btn = e.target.querySelector('button[type="submit"]');
+btn.textContent = 'Message envoyé ✓';
+btn.style.background = '#059669';
+btn.disabled = true;
+e.target.reset();
+setTimeout(function() {
+btn.textContent = 'Envoyer le message';
+btn.style.background = '';
+btn.disabled = false;
+}, 3000);
+}
+</script>
+</body>
+</html>
